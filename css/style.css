@@ -213,27 +213,28 @@ img {
 }
 
 /* Posições das flores no HERO (capa) */
-.floral--canto-esq   { top: -10px; left: -24px; width: 46vw; max-width: 230px; }
-.floral--canto-dir   { top: -10px; right: -24px; width: 46vw; max-width: 230px; transform: scaleX(-1); }
-.floral--baixo-esq   { bottom: -30px; left: -30px; width: 42vw; max-width: 210px; transform: rotate(180deg); }
-.floral--baixo-dir   { bottom: -30px; right: -30px; width: 42vw; max-width: 210px; transform: scaleX(-1) rotate(180deg); }
+/*BUG FIX NEEDED*/
+.floral--canto-esq   { top: -10px; left: -24px; width: 46vw; max-width: 230px; transform: scaleX(-1); }
+.floral--canto-dir   { top: -10px; right: -24px; width: 46vw; max-width: 230px; }
+.floral--baixo-esq   { bottom: -210px; left: -22px; width: 42vw; max-width: 210px; transform: rotate(180deg); }
+.floral--baixo-dir   { bottom: -210px; right: -22px; width: 42vw; max-width: 210px; transform: scaleX(-1) rotate(180deg); }
 
 /* Posição da flor lateral da seção Data e Local */
-.floral--lateral-dir { top: 0; right: -46px; width: 150px; opacity: 0.9; transform: scaleX(-1); }
+.floral--lateral-dir { top: -35px; left: -46px; width: 500px; opacity: 0.8; transform: scaleX(-1); }/*precisa de alteração futura*/
 
 /* Posições das flores da Contagem Regressiva */
-.floral--contagem-esq { bottom: -14px; left: -36px; width: 130px; transform: rotate(90deg); }
-.floral--contagem-dir { bottom: -14px; right: -36px; width: 130px; transform: scaleX(-1) rotate(90deg); }
+.floral--contagem-esq { bottom: -14px; left: -36px; width: 300px; transform: rotate(90deg); }
+.floral--contagem-dir { bottom: -14px; right: -36px; width: 300px; transform: scaleX(-1) rotate(90deg); }
 
 /* Posições das flores da seção RSVP */
-.floral--rsvp-esq      { top: -12px; left: -30px; width: 150px; }
-.floral--rsvp-dir      { top: -12px; right: -30px; width: 150px; transform: scaleX(-1); }
-.floral--rsvp-baixo-esq { bottom: -24px; left: -30px; width: 140px; transform: rotate(180deg); }
-.floral--rsvp-baixo-dir { bottom: -24px; right: -30px; width: 140px; transform: scaleX(-1) rotate(180deg); }
+.floral--rsvp-esq      { top: -12px; left: -30px; width: 150px; transform: scaleX(-1); }
+.floral--rsvp-dir      { top: -12px; right: -30px; width: 150px; }
+.floral--rsvp-baixo-esq { bottom: -187px; left: -25px; width: 140px; transform: rotate(180deg); }
+.floral--rsvp-baixo-dir { bottom: -187px; right: -25px; width: 140px; transform: scaleX(-1) rotate(180deg); }
 
 /* Posições das flores do rodapé */
-.floral--rodape-esq { bottom: -26px; left: -28px; width: 160px; transform: rotate(180deg); }
-.floral--rodape-dir { bottom: -26px; right: -28px; width: 160px; transform: scaleX(-1) rotate(180deg); }
+.floral--rodape-esq { bottom: -210px; left: -10px; width: 160px; transform:  rotate(180deg); }
+.floral--rodape-dir { bottom: -210px; right: -10px; width: 160px; transform: scaleX(-1) rotate(180deg); }
 
 /* ----------------------------------------------------------------------------
    MENU SUPERIOR (fixo no topo)

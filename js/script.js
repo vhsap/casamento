@@ -12,12 +12,12 @@
 
 /* ----------------------------------------------------------------------------
    1) CONTAGEM REGRESSIVA
-   Calcula quanto falta para 04 de abril de 2027 às 19h00 (horário de
+   Calcula quanto falta para 04 de abril de 2027 às 14h30 (horário de
    Brasília) e atualiza os quatro números a cada segundo.
    ---------------------------------------------------------------------------- */
 (function contagemRegressiva() {
   // Data-alvo do casamento (mês 3 = abril, pois no JavaScript janeiro é 0)
-  const dataCasamento = new Date(2027, 3, 4, 19, 0, 0);
+  const dataCasamento = new Date(2027, 3, 4, 14, 30, 0);
 
   // Referências aos elementos da contagem no HTML (por id)
   const elDias = document.getElementById('cdDias');
