@@ -1,4 +1,5 @@
 # source
-Site para o Casamento e Chá de Panelas
 
-Gerenciando o repositorio
+Site base criado com Vibe code do manus... 
+.
+Refinado, debug, e atualizado manualmente
