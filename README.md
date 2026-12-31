@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Victor & Sabrina — Site de Casamento 💍
 
 Site de convite de casamento **mobile first**, em português, com paleta **creme, verde-oliva, rosa antigo e marrom**, inspirado na imagem de referência (lírios brancos e astromélias com detalhes marrons nos cantos).
@@ -56,3 +57,10 @@ python3 -m http.server 8000
 ```
 
 Ou arraste a pasta para qualquer hospedagem de sites estáticos (Netlify, Vercel, GitHub Pages, etc.) — não é necessário banco de dados nem servidor.
+=======
+# source
+
+Site base criado com Vibe code do manus... 
+.
+Refinado, debug, e atualizado manualmente
+>>>>>>> 8c556ccbc4c7cc3d85e9d60546d0043ea043d941
