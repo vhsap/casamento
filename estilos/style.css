@@ -155,6 +155,8 @@ GATHERING
 */
 main#gathering{
     background-color: #6F8D53;
+    display: grid;
+    grid-template-columns: auto auto auto;
 }
 section#g-0{
     position: absolute;
@@ -180,10 +182,10 @@ section#g-0 > div#g-imagem{
     background-position: center;
     height: 200px;
 }
-section#g-l{
+/*section#g-l{
     display: none;
 }
 section#g-r{
     display: none;    
-}
+}*/
  
