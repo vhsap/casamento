@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  PÁGINA: LISTA DE PRESENTES (provisória)
+  Arquivo: presentes.html
+  ----------------------------------------------------------------------------
+  O botão "Acessar lista de presentes" da página principal leva para cá.
+  Esta página ainda é um placeholder elegante: quando a lista oficial
+  estiver pronta (loja, Pix ou lista de cotas), basta substituir o botão
+  abaixo pelo link correto. Todo o conteúdo está comentado.
+  ============================================================================
+-->
+<html lang="pt-BR">
+<head>
+  <!-- Codificação e adaptação para celular -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Título da aba do navegador -->
+  <title>Lista de Presentes — Victor &amp; Sabrina</title>
+
+  <!-- Mesmas fontes da página principal (títulos, manuscrito e texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Reutiliza os estilos do site (style.css) + adaptações (media-query.css) -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/media-query.css">
+
+  <!-- Estilos exclusivos desta página (pequeno bloco, apenas para ela) -->
+  <style>
+    /* Centraliza o cartão da lista de presentes na tela */
+    .presentes {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5rem 1.25rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Cartão creme com borda rosada onde fica a mensagem */
+    .presentes__cartao {
+      position: relative;
+      z-index: 2;
+      max-width: 560px;
+      background-color: rgba(251, 246, 236, 0.92);
+      border: 1px solid var(--rosa-claro);
+      border-radius: var(--raio-borda);
+      padding: 2.5rem 1.8rem;
+      box-shadow: 0 18px 40px rgba(74, 50, 38, 0.15);
+    }
+    .presentes__texto {
+      font-family: var(--fonte-titulos);
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.8;
+      margin-bottom: 1.8rem;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="presentes">
+    <!-- Arranjos florais decorativos nos cantos (mesma imagem do site) -->
+    <img class="floral floral--canto-esq floral--anim" src="imagens/floral-canto.png" alt="" aria-hidden="true">
+    <img class="floral floral--canto-dir floral--anim" src="imagens/floral-canto.png" alt="" aria-hidden="true">
+
+    <!-- Cartão central com a mensagem -->
+    <section class="presentes__cartao">
+      <h1 class="titulo-secao">Lista de Presentes</h1>
+      <div class="ornamento" aria-hidden="true"><span>❀</span></div>
+
+      <p class="presentes__texto">
+        Nossa lista de presentes está sendo preparada com muito carinho.<br>
+        Volte em breve — ou fale com a gente pelo WhatsApp se quiser uma sugestão!
+      </p>
+
+      <!-- Botão para voltar à página principal -->
+      <a class="botao botao--contorno" href="index.html">← Voltar ao convite</a>
+
+      <!--
+        TODO (futuro): quando a lista oficial existir, adicionar aqui o botão:
+        <a class="botao botao--oliva" href="LINK_DA_LOJA_OU_PIX" target="_blank" rel="noopener">
+          Acessar lista de presentes →
+        </a>
+      -->
+    </section>
+  </main>
+
+  <!-- JavaScript compartilhado (animações .revelar, se houver) -->
+  <script src="js/script.js"></script>
+</body>
+</html>

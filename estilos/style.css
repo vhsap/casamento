@@ -1,191 +1,714 @@
-@charset "utf-8";
-/*
-    Paleta de cores
-    verde:#6F8D53
-    marrom:#7B6045
-    old #49a09d
-    old #5f2c82
-*/
-*{
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    padding: 0px;
-    margin: 0px;
-    box-sizing: border-box;
-}
-body, html{
-    background-color: #7B6045;
-    height: 100vh;
-    width: 100vw;
-}
-main{
-    position: relative;
-    height: 100vh;
-    width: 100vw;
-}
-section#login{
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    overflow: hidden;
+/* ============================================================================
+   STYLE.CSS — FOLHA DE ESTILO PRINCIPAL (MOBILE FIRST)
+   Site de casamento: Victor & Sabrina — 04 de abril de 2027
+   ----------------------------------------------------------------------------
+   PALETA DE CORES (definida nas variáveis :root abaixo):
+   - Creme:        fundo principal, suave e acolhedor (#FBF6EC / #F5EDDA)
+   - Verde-oliva:  botões, detalhes e folhagens (#5F683C / #6E7A45)
+   - Rosa antigo:  flores, detalhes delicados e realces (#C48B8B / #B76E79)
+   - Marrom:       textos, contornos e fundos escuros (#4A3226 / #2E1B12)
 
-    background-color: rgb(226, 213, 190);
-    height: 515px;
-    width: 250px;
-    border-radius: 20px;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.450);
-    
+   ESTRATÉGIA MOBILE FIRST:
+   - Todos os estilos deste arquivo são pensados PRIMEIRO para celular
+     (telas estreitas, coluna única, textos grandes e toques fáceis).
+   - Os ajustes para tablet e computador ficam em media-query.css.
+   Cada bloco abaixo tem um comentário explicando sua função.
+   ============================================================================ */
 
-    transform: translate(-50%, -50%);
-    transition: width .3s, height .3s;
-    transition-timing-function: ease;
-}
-section#login > div#imagem{
-    display: block;
-    background: #7B6045 url(../imagens/logo.jpg) no-repeat;
-    background-size: cover;
-    background-position: center;
-    height: 200px;
-    cursor: none;
-    
-}
-section#login >div#formulario{
-    display: block;
-    padding: 10px;
-}
-div#formulario > h1{
-    text-align: center;
-    margin-bottom: 5px;
-}
-div#formulario > p{
-    font-size: 0.8em;
-}
-form > div.campo{
-    background-color: #A97C50;
-    /*border: 2px solid #A97C50;*/
-    display: block;
-    width: 100%;
-    height: 40px;
-    border-radius:8px;
-    margin: 5px 0px; 
-}
-div.campo > label{
-    display: none;
-}
-div.campo{
-    color: white;
-    font-size: 2em;
-    width: 40px;
-    padding-left: 5px;
-}
-div.campo > input{
-    background-color: #bacfa6;
-    /*font-size: 0.4em;*/
-    width: calc(100% - 33px);
-    height: 100%;
-    border: 0px;
-    border-radius: 8px;
-    padding: 4px;
-    transform: translateY(-11px);
-}
-div.campo >input:focus-within{
-    background-color: white;
-    border: none;
-}
-form > input[type=submit]{
-    display: block;
-    font-size: 1em;
-    width: 100%;
-    height: 40px;
-    background-color: #6F8D53;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
-form > input[type=submit]:hover{
-    background-color: #4c6139;
-}
-form > a.botao{
-    display: block;
-    text-align: center;
-    font-size: 1em;
-    width: 100%;
-    height: 40px;
-    padding: 5px;
-    background-color: white;
-    color: #4c6139;
-    border: 1px solid #6F8D53;
-    border-radius: 7px;
-    text-decoration: none;
-}
-form > a.botao:hover{
-    background-color: #93bb6d;
-}
-form > a.botao > i{
-    font-size: 0.8em;
+/* ----------------------------------------------------------------------------
+   VARIÁVEIS GLOBAIS DE CORES E FONTES
+   Centralizar as cores aqui facilita trocar a paleta inteira de uma vez.
+   ---------------------------------------------------------------------------- */
+:root {
+  /* Paleta oficial do site */
+  --creme: #FBF6EC;          /* fundo principal */
+  --creme-escuro: #F3EAD3;   /* fundo alternativo das seções */
+  --oliva: #5F683C;          /* verde-oliva principal (botões) */
+  --oliva-claro: #7A8752;    /* verde-oliva mais claro (efeitos) */
+  --rosa: #C48B8B;           /* rosa antigo principal */
+  --rosa-claro: #E8C4C4;     /* rosa antigo bem clarinho */
+  --marrom: #4A3226;         /* marrom dos textos */
+  --marrom-escuro: #2E1B12;  /* marrom bem escuro (fundo da mensagem) */
+  --marrom-claro: #8A6A54;   /* marrom claro (textos secundários) */
+
+  /* Fontes */
+  --fonte-titulos: "Cormorant Garamond", Georgia, serif;  /* títulos e nomes */
+  --fonte-manuscrita: "Great Vibes", cursive;             /* o "e" entre os nomes */
+  --fonte-texto: "Jost", "Segoe UI", sans-serif;          /* textos corridos */
+
+  /* Medidas reutilizáveis */
+  --largura-maxima: 1120px;  /* largura máxima do conteúdo em telas grandes */
+  --raio-borda: 14px;        /* arredondamento padrão de fotos e cartões */
 }
 
-/* Campos e botão desabilitados */
-
-form input:disabled {
-    cursor: not-allowed;
+/* ----------------------------------------------------------------------------
+   RESET BÁSICO — remove margens padrão e facilita o controle do layout.
+   box-sizing: border-box faz padding não aumentar a largura dos elementos.
+   ---------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-#formulario.bloqueado .campo {
-    opacity: 0.55;
+/* Rolagem suave ao clicar nos links do menu (âncoras) */
+html {
+  scroll-behavior: smooth;
 }
 
-#formulario.bloqueado .campo > input {
-    cursor: not-allowed;
-    opacity: 0.55;
+/* Corpo da página: fundo creme, texto marrom e fonte padrão */
+body {
+  background-color: var(--creme);
+  color: var(--marrom);
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: hidden; /* evita rolagem lateral por causa das flores absolutas */
 }
 
-/* Mensagem de tentativas e bloqueio */
+/* Imagens nunca ultrapassam a largura do contêiner (responsividade) */
+img {
+  max-width: 100%;
+  display: block;
+}
 
-.tentativas {
-    min-height: 20px;
-    margin: 5px 0;
-    color: #7B3028;
-    font-size: 0.8em;
-    font-weight: bold;
-    text-align: center;
+/* Classe utilitária: esconde o texto visualmente, mas mantém para leitores
+   de tela (acessibilidade) — usada nas legendas das fotos. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
 }
-/*
-GATHERING
-*/
-main#gathering{
-    background-color: #6F8D53;
-    display: grid;
-    grid-template-columns: auto auto auto;
-}
-section#g-0{
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    overflow: hidden;
 
-    background-color: rgb(226, 213, 190);
-    height: 95%;
-    width: 95%;
-    border-radius: 20px;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.350);
-    
+/* ----------------------------------------------------------------------------
+   TÍTULOS DE SEÇÃO — estilo comum a todos os títulos ("Nossa História",
+   "Data e Local", etc.): serifada elegante, caixa alta e espaçamento amplo.
+   ---------------------------------------------------------------------------- */
+.titulo-secao {
+  font-family: var(--fonte-titulos);
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--marrom);
+}
 
-    transform: translate(-50%, -50%);
-    transition: width .3s, height .3s;
-    transition-timing-function: ease;
+/* Variante clara do título, usada sobre o fundo escuro da mensagem especial */
+.titulo-secao--claro {
+  color: var(--creme);
 }
-section#g-0 > div#g-imagem{
-    display: block;
-    background: #6F8D53 url(../imagens/img1.jpg) no-repeat;
-    background-size: cover;
-    background-position: center;
-    height: 200px;
+
+/* ----------------------------------------------------------------------------
+   ORNAMENTO — linhazinha decorativa com uma florzinha (❀) no centro,
+   colocada abaixo dos títulos, como no convite de referência.
+   As linhas são desenhadas com pseudo-elementos ::before e ::after.
+   ---------------------------------------------------------------------------- */
+.ornamento {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0.6rem auto 1.4rem;
+  color: var(--oliva);
 }
-/*section#g-l{
-    display: none;
+.ornamento::before,
+.ornamento::after {
+  content: "";
+  height: 1px;
+  width: 56px;
+  background: linear-gradient(90deg, transparent, var(--oliva));
 }
-section#g-r{
-    display: none;    
-}*/
- 
+.ornamento::after {
+  background: linear-gradient(90deg, var(--oliva), transparent);
+}
+.ornamento span {
+  font-size: 0.95rem;
+  color: var(--rosa);
+}
+/* Ornamento claro para fundos escuros */
+.ornamento--claro {
+  color: var(--rosa-claro);
+}
+.ornamento--claro::before {
+  background: linear-gradient(90deg, transparent, var(--rosa-claro));
+}
+.ornamento--claro::after {
+  background: linear-gradient(90deg, var(--rosa-claro), transparent);
+}
+
+/* ----------------------------------------------------------------------------
+   BOTÕES — formato de pílula (bordas bem arredondadas), caixa alta,
+   espaçamento entre letras e animação suave de "levantar" ao passar o mouse.
+   ---------------------------------------------------------------------------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.9rem;
+  border-radius: 999px;
+  font-family: var(--fonte-texto);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background-color 0.35s ease;
+}
+/* Botão verde-oliva preenchido (padrão principal) */
+.botao--oliva {
+  background-color: var(--oliva);
+  color: var(--creme);
+  border: 1px solid var(--oliva);
+}
+.botao--oliva:hover {
+  background-color: var(--oliva-claro);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(95, 104, 60, 0.35);
+}
+/* Botão apenas com contorno (usado em "Ver no mapa") */
+.botao--contorno {
+  background-color: transparent;
+  color: var(--marrom);
+  border: 1px solid var(--marrom-claro);
+}
+.botao--contorno:hover {
+  border-color: var(--oliva);
+  color: var(--oliva);
+  transform: translateY(-2px);
+}
+/* Botão do WhatsApp: ícone + texto, com respiro extra */
+.botao--whats svg {
+  flex-shrink: 0;
+}
+
+/* ----------------------------------------------------------------------------
+   FLORES DECORATIVAS (elementos gráficos)
+   Os arranjos de lírios brancos e astromélias com detalhes marrons são
+   imagens PNG transparentes posicionadas nos cantos das seções.
+   - .floral--anim: animação suave de balanço (flutuação discreta).
+   - As classes --esq/--dir espelham (scaleX(-1)) e giram a mesma imagem
+     para criar o efeito de "moldura floral" dos quatro cantos, seguindo
+     a disposição da imagem de referência.
+   ---------------------------------------------------------------------------- */
+.floral {
+  position: absolute;
+  pointer-events: none; /* flores nunca bloqueiam cliques nos botões */
+  z-index: 1;
+  user-select: none;
+}
+/* Animação suave: a flor balança poucos graus e volta, em ciclo lento */
+.floral--anim {
+  animation: balanco-floral 7s ease-in-out infinite;
+  transform-origin: top center;
+}
+@keyframes balanco-floral {
+  0%, 100% { rotate: 0deg; }
+  50% { rotate: 1.6deg; } /* balanço discreto, sem exagero */
+}
+
+/* Posições das flores no HERO (capa) */
+.floral--canto-esq   { top: -10px; left: -24px; width: 46vw; max-width: 230px; }
+.floral--canto-dir   { top: -10px; right: -24px; width: 46vw; max-width: 230px; transform: scaleX(-1); }
+.floral--baixo-esq   { bottom: -30px; left: -30px; width: 42vw; max-width: 210px; transform: rotate(180deg); }
+.floral--baixo-dir   { bottom: -30px; right: -30px; width: 42vw; max-width: 210px; transform: scaleX(-1) rotate(180deg); }
+
+/* Posição da flor lateral da seção Data e Local */
+.floral--lateral-dir { top: 0; right: -46px; width: 150px; opacity: 0.9; transform: scaleX(-1); }
+
+/* Posições das flores da Contagem Regressiva */
+.floral--contagem-esq { bottom: -14px; left: -36px; width: 130px; transform: rotate(90deg); }
+.floral--contagem-dir { bottom: -14px; right: -36px; width: 130px; transform: scaleX(-1) rotate(90deg); }
+
+/* Posições das flores da seção RSVP */
+.floral--rsvp-esq      { top: -12px; left: -30px; width: 150px; }
+.floral--rsvp-dir      { top: -12px; right: -30px; width: 150px; transform: scaleX(-1); }
+.floral--rsvp-baixo-esq { bottom: -24px; left: -30px; width: 140px; transform: rotate(180deg); }
+.floral--rsvp-baixo-dir { bottom: -24px; right: -30px; width: 140px; transform: scaleX(-1) rotate(180deg); }
+
+/* Posições das flores do rodapé */
+.floral--rodape-esq { bottom: -26px; left: -28px; width: 160px; transform: rotate(180deg); }
+.floral--rodape-dir { bottom: -26px; right: -28px; width: 160px; transform: scaleX(-1) rotate(180deg); }
+
+/* ----------------------------------------------------------------------------
+   MENU SUPERIOR (fixo no topo)
+   Aparece apenas no início da página: o JavaScript adiciona a classe
+   .menu-escondido quando o visitante rola além da capa, e o menu some
+   suavemente (transição de opacidade e deslocamento).
+   ---------------------------------------------------------------------------- */
+.menu-topo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 0.9rem 1rem;
+  background: linear-gradient(to bottom, rgba(251, 246, 236, 0.96), rgba(251, 246, 236, 0));
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+/* Estado escondido, ativado pelo JavaScript ao rolar a página */
+.menu-topo.menu-escondido {
+  opacity: 0;
+  transform: translateY(-110%);
+  pointer-events: none;
+}
+/* Links do menu lado a lado, pequenos e espaçados (mobile) */
+.menu-topo__nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+}
+.menu-topo__nav a {
+  color: var(--marrom);
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.2rem;
+  border-bottom: 1px solid transparent;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+.menu-topo__nav a:hover {
+  color: var(--oliva);
+  border-bottom-color: var(--rosa);
+}
+
+/* ----------------------------------------------------------------------------
+   HERO / CAPA
+   Primeira tela: flores nos cantos, "Juntos para sempre", nomes em
+   serifada grande com o "e" manuscrito e a data do casamento.
+   ---------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: 92svh; /* ocupa quase toda a altura da tela do celular */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 5.5rem 1.25rem 4.5rem;
+  overflow: hidden; /* corta o excesso das flores posicionadas fora */
+  background:
+    radial-gradient(ellipse at center, rgba(232, 196, 196, 0.25), transparent 60%),
+    var(--creme);
+}
+/* Conteúdo central da capa (acima das flores) */
+.hero__conteudo {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+}
+/* Frase pequena acima dos nomes */
+.hero__sobre {
+  font-size: 0.8rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--marrom-claro);
+  margin-bottom: 1.1rem;
+}
+/* Nomes dos noivos: Victor (linha 1) e Sabrina (linha 2) */
+.hero__nomes {
+  font-family: var(--fonte-titulos);
+  font-size: clamp(2.6rem, 11vw, 4.4rem); /* cresce com a tela, com limites */
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  color: var(--marrom);
+}
+/* O "e" manuscrito entre os nomes, com floreios laterais */
+.hero__e {
+  display: block;
+  font-family: var(--fonte-manuscrita);
+  font-size: 0.85em;
+  text-transform: lowercase;
+  letter-spacing: 0;
+  color: var(--oliva);
+  margin: 0.1em 0;
+}
+/* Data do casamento abaixo dos nomes */
+.hero__data {
+  margin-top: 1.2rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--marrom);
+}
+
+/* ----------------------------------------------------------------------------
+   SEÇÃO NOSSA HISTÓRIA
+   Foto principal emoldurada (estilo polaroid inclinada), título, texto
+   extraído da imagem e o carrossel de fotos logo abaixo.
+   ---------------------------------------------------------------------------- */
+.historia {
+  position: relative;
+  padding: 4.5rem 1.25rem 3.5rem;
+  text-align: center;
+}
+/* Foto principal do casal: moldura creme, sombra suave e leve inclinação,
+   com um "tapete" verde-oliva deslocado atrás (efeito da referência). */
+.historia__foto-principal {
+  position: relative;
+  width: min(78%, 340px);
+  margin: 0 auto 2.6rem;
+  transform: rotate(-3deg);
+  transition: transform 0.6s ease;
+}
+.historia__foto-principal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--oliva);
+  transform: translate(14px, 14px) rotate(2deg); /* camada oliva atrás da foto */
+  z-index: -1;
+}
+.historia__foto-principal img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 8px solid #FFFDF8;
+  box-shadow: 0 18px 36px rgba(74, 50, 38, 0.22);
+  transition: transform 0.6s ease, filter 0.6s ease;
+}
+/* Efeito discreto ao passar o mouse / tocar: foto endireita levemente
+   e ganha um zoom suave */
+.historia__foto-principal:hover {
+  transform: rotate(0deg);
+}
+.historia__foto-principal:hover img {
+  transform: scale(1.02);
+  filter: sepia(0.12);
+}
+/* Texto da história: itálico, serifado e centralizado, como na referência */
+.historia__texto {
+  font-family: var(--fonte-titulos);
+  font-style: italic;
+  font-size: 1.12rem;
+  line-height: 1.75;
+  color: var(--marrom);
+  max-width: 520px;
+  margin: 0 auto;
+}
+.historia__texto p + p {
+  margin-top: 1.1rem; /* respiro entre os parágrafos */
+}
+
+/* ----------------------------------------------------------------------------
+   CARROSSEL DE FOTOS (dentro da seção Nossa História)
+   - A janela (.carrossel) esconde o excesso.
+   - A trilha (.carrossel__trilha) desliza com transform translateX
+     controlado pelo JavaScript.
+   - Setas circulares nas laterais e bolinhas abaixo indicam a posição.
+   ---------------------------------------------------------------------------- */
+.carrossel {
+  position: relative;
+  width: min(100%, 560px);
+  margin: 2.4rem auto 0;
+  padding: 0 2.6rem; /* espaço lateral para as setas não cobrirem as fotos */
+}
+/* Janela do carrossel: apenas um slide visível por vez no celular */
+.carrossel__trilha {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  border-radius: var(--raio-borda);
+  scrollbar-width: none; /* esconde a barra de rolagem */
+}
+.carrossel__trilha::-webkit-scrollbar {
+  display: none;
+}
+/* Cada foto ocupa 100% da largura da janela */
+.carrossel__slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+}
+.carrossel__slide img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--raio-borda);
+  box-shadow: 0 14px 30px rgba(74, 50, 38, 0.18);
+  transition: transform 0.5s ease;
+}
+.carrossel__slide img:hover {
+  transform: scale(1.015); /* zoom discreto nas fotos */
+}
+/* Botões de seta (anterior/próximo) — círculos verde-oliva nas laterais */
+.carrossel__seta {
+  position: absolute;
+  top: 42%;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--oliva);
+  color: var(--creme);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(74, 50, 38, 0.3);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  z-index: 3;
+}
+.carrossel__seta:hover {
+  background-color: var(--oliva-claro);
+  transform: scale(1.08);
+}
+.carrossel__seta--ant { left: 0; }
+.carrossel__seta--prox { right: 0; }
+/* Bolinhas indicadoras abaixo das fotos */
+.carrossel__pontos {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.carrossel__pontos button {
+  width: 9px;
+  height: 9px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--rosa-claro);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+/* Bolinha da foto atual (ativada pelo JavaScript) */
+.carrossel__pontos button.ativo {
+  background-color: var(--oliva);
+  transform: scale(1.3);
+}
+
+/* ----------------------------------------------------------------------------
+   SEÇÃO DATA E LOCAL
+   Aquarela do salão à esquerda e bloco de informações à direita
+   (no celular, empilhados: foto acima, informações abaixo).
+   ---------------------------------------------------------------------------- */
+.data-local {
+  position: relative;
+  padding: 3.5rem 1.25rem 4.5rem;
+  overflow: hidden;
+  background-color: var(--creme-escuro);
+  border-top: 1px solid rgba(138, 106, 84, 0.25);
+  border-bottom: 1px solid rgba(138, 106, 84, 0.25);
+}
+/* Moldura da aquarela do salão de eventos */
+.data-local__img img {
+  width: 100%;
+  border-radius: var(--raio-borda);
+  box-shadow: 0 16px 34px rgba(74, 50, 38, 0.2);
+  transition: transform 0.6s ease;
+}
+.data-local__img img:hover {
+  transform: scale(1.015); /* zoom discreto na aquarela */
+}
+/* Bloco de informações (data, horário, endereço e botão do mapa) */
+.data-local__info {
+  text-align: center;
+  margin-top: 2.2rem;
+}
+/* Linha de informação com ícone (emoji discreto) + texto */
+.info-linha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  font-size: 1.02rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  color: var(--marrom);
+}
+.info-linha__icone {
+  font-size: 1.15rem;
+}
+/* Espaço antes do botão do mapa */
+.data-local__info .botao {
+  margin-top: 0.8rem;
+}
+
+/* ----------------------------------------------------------------------------
+   SEÇÃO CONTAGEM REGRESSIVA
+   Quatro números grandes separados por linhas verticais.
+   Os valores são preenchidos pelo JavaScript a cada segundo.
+   ---------------------------------------------------------------------------- */
+.contagem {
+  position: relative;
+  padding: 4rem 1.25rem 4.5rem;
+  text-align: center;
+  overflow: hidden;
+}
+/* Grade dos quatro blocos (dias, horas, minutos, segundos) */
+.contagem__grade {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  max-width: 560px;
+  margin: 0 auto;
+}
+/* Cada bloco, separado dos vizinhos por uma linha vertical fina */
+.contagem__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0.4rem;
+}
+.contagem__item + .contagem__item {
+  border-left: 1px solid rgba(138, 106, 84, 0.4);
+}
+/* Número grande da contagem */
+.contagem__numero {
+  font-family: var(--fonte-titulos);
+  font-size: clamp(1.9rem, 8vw, 3rem);
+  font-weight: 500;
+  color: var(--marrom);
+  line-height: 1.1;
+}
+/* Rótulo pequeno abaixo do número ("Dias", "Horas"...) */
+.contagem__rotulo {
+  font-size: 0.72rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--marrom-claro);
+  margin-top: 0.35rem;
+}
+
+/* ----------------------------------------------------------------------------
+   SEÇÃO MENSAGEM ESPECIAL
+   Fundo escuro (marrom/vinho) com flores, texto claro centralizado e
+   botão para a página da lista de presentes (ainda não criada).
+   ---------------------------------------------------------------------------- */
+.mensagem {
+  position: relative;
+  padding: 4.5rem 1.25rem;
+  overflow: hidden;
+  background-color: var(--marrom-escuro);
+  text-align: center;
+}
+/* Imagem floral escura como fundo, cobrindo toda a seção */
+.mensagem__fundo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55; /* deixa o texto legível sobre as flores */
+}
+/* Conteúdo acima da imagem de fundo */
+.mensagem__conteudo {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+  margin: 0 auto;
+}
+/* Texto da mensagem em itálico claro */
+.mensagem__texto {
+  font-family: var(--fonte-titulos);
+  font-style: italic;
+  font-size: 1.18rem;
+  line-height: 1.8;
+  color: var(--creme);
+  margin-bottom: 2rem;
+}
+
+/* ----------------------------------------------------------------------------
+   SEÇÃO CONFIRME SUA PRESENÇA (RSVP)
+   Texto de convite e botão verde-oliva que abre o WhatsApp com a
+   mensagem de confirmação já preenchida.
+   ---------------------------------------------------------------------------- */
+.rsvp {
+  position: relative;
+  padding: 5rem 1.25rem 6.5rem;
+  text-align: center;
+  overflow: hidden;
+}
+.rsvp__conteudo {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.rsvp__texto {
+  font-family: var(--fonte-titulos);
+  font-style: italic;
+  font-size: 1.12rem;
+  line-height: 1.8;
+  color: var(--marrom);
+  margin-bottom: 2rem;
+}
+
+/* ----------------------------------------------------------------------------
+   RODAPÉ
+   Nomes dos noivos e a data, cercados por flores nos cantos inferiores.
+   ---------------------------------------------------------------------------- */
+.rodape {
+  position: relative;
+  padding: 3.5rem 1.25rem 5rem;
+  text-align: center;
+  overflow: hidden;
+  border-top: 1px solid rgba(138, 106, 84, 0.25);
+}
+.rodape__conteudo {
+  position: relative;
+  z-index: 2;
+}
+/* Nomes no rodapé, com o "e" manuscrito em verde-oliva */
+.rodape__nomes {
+  font-family: var(--fonte-titulos);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--marrom);
+}
+.rodape__e {
+  font-family: var(--fonte-manuscrita);
+  text-transform: lowercase;
+  letter-spacing: 0;
+  color: var(--oliva);
+  font-size: 1.15em;
+  margin: 0 0.15em;
+}
+/* Data do casamento no rodapé */
+.rodape__data {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--marrom-claro);
+}
+
+/* ----------------------------------------------------------------------------
+   ANIMAÇÃO DE APARECIMENTO (reveal)
+   Elementos com a classe .revelar começam invisíveis e levemente abaixo;
+   quando entram na tela, o JavaScript adiciona .visivel e eles surgem
+   suavemente. Efeito discreto, aplicado às seções e fotos.
+   ---------------------------------------------------------------------------- */
+.revelar {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.revelar.visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respeita visitantes que preferem menos movimento no sistema:
+   desliga animações e transições suaves. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .floral--anim { animation: none; }
+  .revelar { transition: none; opacity: 1; transform: none; }
+  .carrossel__trilha { scroll-behavior: auto; }
+}

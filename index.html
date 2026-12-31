@@ -1,28 +1,373 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<!--
+  ============================================================================
+  SITE DE CASAMENTO — VICTOR & SABRINA
+  Arquivo: index.html
+  ----------------------------------------------------------------------------
+  Estrutura mobile first: a página foi pensada primeiro para celular e os
+  ajustes para tablet/computador ficam no arquivo css/media-query.css.
+  Todas as seções, elementos e imagens têm comentários explicando sua função.
+  ============================================================================
+-->
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Victor & Sabrina</title>
-    <link rel="stylesheet" href="estilos/style.css">
-    <link rel="stylesheet" href="estilos/media-query.css">
+  <!-- ================================================================
+       CABEÇALHO DO DOCUMENTO (não aparece na tela)
+       ================================================================ -->
+  <meta charset="UTF-8">
+  <!-- viewport: garante que a página se adapte à largura do celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Título que aparece na aba do navegador -->
+  <title>Victor &amp; Sabrina — 04 de Abril de 2027</title>
+
+  <!-- Descrição exibida nos resultados de busca e ao compartilhar o link -->
+  <meta name="description" content="Victor e Sabrina convidam você para celebrar o casamento em 04 de abril de 2027, em Varginha, MG. Veja nossa história, data, local e confirme sua presença.">
+
+  <!-- Ícone da aba do navegador (florzinhas em rosa antigo) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❀</text></svg>">
+
+  <!-- ================================================================
+       FONTES (Google Fonts)
+       - Cormorant Garamond: fonte elegante dos nomes e títulos
+       - Great Vibes: fonte manuscrita do "e" entre os nomes
+       - Jost: fonte limpa e leve para textos e botões
+       ================================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- ================================================================
+       FOLHAS DE ESTILO
+       - style.css: estilos principais (mobile first)
+       - media-query.css: adaptações para tablet e computador
+       ================================================================ -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/media-query.css">
 </head>
+
 <body>
-    <main>
-        <section id="h-0">
-            <div id="h-imagem">
-                <!-- imagem via css-->
-            </div>
-            <div id="h-1">
-                <h1>VICTOR & SABRINA</h1>
-                <!--provisório-->
-                <h2>provisório para testes</h2>
-                <a href="teapot.html">Chá de panela</a>
-                <a href="gift.html">Lista de presentes</a>
-                <a href="gathering.html">Recepção</a>
-                <a href="login.html">Log-in</a>
-            </div>
-        </section>
-    </main>
+
+  <!-- ================================================================
+       MENU SUPERIOR — aparece apenas no início da página
+       Fica fixo no topo e some quando o visitante rola a página
+       (esse comportamento é controlado pelo JavaScript em js/script.js).
+       Links: Nossa História, Detalhes (Data e Local), Viagem/Mapa e RSVP.
+       ================================================================ -->
+  <header class="menu-topo" id="menuTopo">
+    <!-- Ícone ornamental de florzinha no centro do menu -->
+    <nav class="menu-topo__nav" aria-label="Menu principal">
+      <a href="#nossa-historia">Nossa História</a>
+      <a href="#data-local">Detalhes</a>
+      <a href="#data-local">Viagem</a>
+      <a href="#rsvp">RSVP</a>
+    </nav>
+  </header>
+
+  <!-- ================================================================
+       HERO (CAPA) — primeira tela do site
+       Ornamentação floral nos cantos, nomes dos noivos e a data.
+       As imagens florais são decorativas (aria-hidden) e têm animação
+       suave de flutuação definida no CSS.
+       ================================================================ -->
+  <section class="hero" id="inicio">
+
+    <!-- Arranjo floral superior esquerdo (imagem decorativa) -->
+    <img class="floral floral--canto-esq floral--anim" src="imagens/floral-canto.png"
+         alt="" aria-hidden="true" loading="lazy">
+
+    <!-- Arranjo floral superior direito (mesma imagem, espelhada pelo CSS) -->
+    <img class="floral floral--canto-dir floral--anim" src="imagens/floral-canto.png"
+         alt="" aria-hidden="true" loading="lazy">
+
+    <!-- Texto central da capa -->
+    <div class="hero__conteudo revelar">
+      <p class="hero__sobre">Juntos para sempre</p>
+
+      <!-- Nomes dos noivos com o "e" em fonte manuscrita -->
+      <h1 class="hero__nomes">
+        Victor
+        <span class="hero__e" aria-hidden="true">e</span>
+        Sabrina
+      </h1>
+
+      <p class="hero__data">04 de abril de 2027</p>
+
+      <!-- Linha ornamental com florzinha no centro (feita com CSS) -->
+      <div class="ornamento" aria-hidden="true"><span>❀</span></div>
+    </div>
+
+    <!-- Arranjo floral inferior esquerdo (imagem decorativa) -->
+    <img class="floral floral--baixo-esq floral--anim" src="imagens/floral-canto.png"
+         alt="" aria-hidden="true" loading="lazy">
+
+    <!-- Arranjo floral inferior direito (imagem decorativa) -->
+    <img class="floral floral--baixo-dir floral--anim" src="imagens/floral-canto.png"
+         alt="" aria-hidden="true" loading="lazy">
+  </section>
+
+  <main>
+
+    <!-- ================================================================
+         SEÇÃO: NOSSA HISTÓRIA
+         Contém o texto extraído da imagem de referência e, logo abaixo,
+         um carrossel de fotos do casal com setas e bolinhas de navegação.
+         O carrossel é controlado por js/script.js.
+         ================================================================ -->
+    <section class="historia" id="nossa-historia">
+
+      <!-- Foto principal do casal emoldurada como polaroid levemente inclinada -->
+      <figure class="historia__foto-principal revelar">
+        <img src="imagens/casal-principal.jpg"
+             alt="Victor e Sabrina abraçados, testa com testa, em um jardim ao entardecer">
+        <figcaption class="sr-only">Foto ilustrativa do casal Victor e Sabrina</figcaption>
+      </figure>
+
+      <!-- Título da seção -->
+      <h2 class="titulo-secao revelar">Nossa História</h2>
+      <div class="ornamento revelar" aria-hidden="true"><span>❀</span></div>
+
+      <!-- Texto da história — exatamente o texto da imagem de referência -->
+      <div class="historia__texto revelar">
+        <p>Tudo começou em um dia comum,<br>
+           com um sorriso, um olhar e a certeza de que<br>
+           a vida ficaria ainda mais bonita ao lado um do outro.</p>
+
+        <p>Entre conversas, planos e muitos sonhos,<br>
+           descobrimos que o amor é o nosso lugar favorito.</p>
+
+        <p>E agora, damos um passo ainda maior:<br>
+           celebrar essa união cercados por quem amamos.</p>
+      </div>
+
+      <!-- ============================================================
+           CARROSSEL DE FOTOS (dentro da mesma seção, logo abaixo do texto)
+           Cada slide é uma foto ilustrativa do casal / detalhes.
+           Botões com setas e bolinhas permitem navegar entre as fotos.
+           ============================================================ -->
+      <div class="carrossel revelar" id="carrossel" aria-roledescription="carrossel" aria-label="Fotos do casal">
+
+        <!-- Trilha que desliza horizontalmente -->
+        <div class="carrossel__trilha" id="carrosselTrilha">
+
+          <!-- Slide 1: mãos entrelaçadas do casal -->
+          <figure class="carrossel__slide">
+            <img src="imagens/casal-maos.jpg" alt="Mãos entrelaçadas de Victor e Sabrina ao pôr do sol">
+          </figure>
+
+          <!-- Slide 2: paisagem com árvore ao entardecer -->
+          <figure class="carrossel__slide">
+            <img src="imagens/paisagem-por-do-sol.jpg" alt="Paisagem com grande árvore e céu ao entardecer em Minas Gerais">
+          </figure>
+
+          <!-- Slide 3: buquê de lírios brancos e astromélias -->
+          <figure class="carrossel__slide">
+            <img src="imagens/buque-lirios.jpg" alt="Buquê de lírios brancos e astromélias em tons de rosa antigo">
+          </figure>
+
+          <!-- Slide 4: casal caminhando no jardim -->
+          <figure class="carrossel__slide">
+            <img src="imagens/casal-jardim.jpg" alt="Victor e Sabrina caminhando de mãos dadas em um jardim florido">
+          </figure>
+        </div>
+
+        <!-- Botão anterior do carrossel -->
+        <button class="carrossel__seta carrossel__seta--ant" id="btnAnterior" type="button" aria-label="Foto anterior">‹</button>
+
+        <!-- Botão próximo do carrossel -->
+        <button class="carrossel__seta carrossel__seta--prox" id="btnProximo" type="button" aria-label="Próxima foto">›</button>
+
+        <!-- Bolinhas indicadoras (criadas automaticamente pelo JavaScript) -->
+        <div class="carrossel__pontos" id="carrosselPontos" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SEÇÃO: DATA E LOCAL
+         Blocos com data, horário e endereço + botão para o mapa.
+         A imagem é a aquarela ilustrativa do salão de eventos.
+         ================================================================ -->
+    <section class="data-local" id="data-local">
+
+      <!-- Aquarela do salão de eventos (imagem ilustrativa) -->
+      <figure class="data-local__img revelar">
+        <img src="imagens/salao-aquarela.jpg"
+             alt="Ilustração em aquarela do salão de eventos com estufa de vidro, mesas redondas e flores">
+      </figure>
+
+      <!-- Bloco de informações -->
+      <div class="data-local__info revelar">
+        <h2 class="titulo-secao">Data e Local</h2>
+        <div class="ornamento" aria-hidden="true"><span>❀</span></div>
+
+        <!-- Data do casamento com ícone de calendário -->
+        <p class="info-linha">
+          <span class="info-linha__icone" aria-hidden="true">📅</span>
+          <strong>04 de abril de 2027</strong>
+        </p>
+
+        <!-- Horário da cerimônia com ícone de relógio -->
+        <p class="info-linha">
+          <span class="info-linha__icone" aria-hidden="true">🕐</span>
+          Às 19h
+        </p>
+
+        <!-- Endereço com ícone de localização -->
+        <p class="info-linha">
+          <span class="info-linha__icone" aria-hidden="true">📍</span>
+          <span>Av. dos Imigrantes, 610<br>Varginha, MG, Brasil</span>
+        </p>
+
+        <!-- Botão que abre o endereço no Google Maps -->
+        <a class="botao botao--contorno"
+           href="https://www.google.com/maps/search/?api=1&query=Av.+dos+Imigrantes,+610,+Varginha,+MG,+Brasil"
+           target="_blank" rel="noopener">
+          Ver no mapa →
+        </a>
+      </div>
+
+      <!-- Arranjo floral decorativo na lateral direita da seção -->
+      <img class="floral floral--lateral-dir floral--anim" src="imagens/floral-canto.png"
+           alt="" aria-hidden="true" loading="lazy">
+    </section>
+
+    <!-- ================================================================
+         SEÇÃO: CONTAGEM REGRESSIVA
+         Os números são atualizados a cada segundo pelo JavaScript
+         (js/script.js) até o dia 04/04/2027 às 19h.
+         ================================================================ -->
+    <section class="contagem" id="contagem">
+
+      <!-- Arranjo floral decorativo no canto esquerdo -->
+      <img class="floral floral--contagem-esq floral--anim" src="imagens/floral-canto.png"
+           alt="" aria-hidden="true" loading="lazy">
+
+      <h2 class="titulo-secao revelar">Contagem Regressiva</h2>
+      <div class="ornamento revelar" aria-hidden="true"><span>❀</span></div>
+
+      <!-- Quatro blocos: dias, horas, minutos e segundos -->
+      <div class="contagem__grade revelar" role="timer" aria-label="Tempo restante para o casamento">
+        <div class="contagem__item">
+          <span class="contagem__numero" id="cdDias">000</span>
+          <span class="contagem__rotulo">Dias</span>
+        </div>
+        <div class="contagem__item">
+          <span class="contagem__numero" id="cdHoras">00</span>
+          <span class="contagem__rotulo">Horas</span>
+        </div>
+        <div class="contagem__item">
+          <span class="contagem__numero" id="cdMinutos">00</span>
+          <span class="contagem__rotulo">Minutos</span>
+        </div>
+        <div class="contagem__item">
+          <span class="contagem__numero" id="cdSegundos">00</span>
+          <span class="contagem__rotulo">Segundos</span>
+        </div>
+      </div>
+
+      <!-- Arranjo floral decorativo no canto direito -->
+      <img class="floral floral--contagem-dir floral--anim" src="imagens/floral-canto.png"
+           alt="" aria-hidden="true" loading="lazy">
+    </section>
+
+    <!-- ================================================================
+         SEÇÃO: MENSAGEM ESPECIAL
+         Fundo escuro com flores. O botão leva para a página da lista
+         de presentes (ainda não existe — aponta para presentes.html,
+         que será criado depois).
+         ================================================================ -->
+    <section class="mensagem" id="mensagem">
+
+      <!-- Fundo floral escuro (imagem decorativa atrás do texto) -->
+      <img class="mensagem__fundo" src="imagens/floral-escuro.jpg"
+           alt="" aria-hidden="true" loading="lazy">
+
+      <div class="mensagem__conteudo revelar">
+        <h2 class="titulo-secao titulo-secao--claro">Uma Mensagem Especial</h2>
+        <div class="ornamento ornamento--claro" aria-hidden="true"><span>❀</span></div>
+
+        <p class="mensagem__texto">
+          Estamos muito felizes em compartilhar este momento tão importante com vocês!<br>
+          Sua presença tornará nosso casamento ainda mais especial e inesquecível.
+        </p>
+
+        <!-- Botão para a futura página de lista de presentes -->
+        <a class="botao botao--oliva" href="presentes.html">
+          Acessar lista de presentes →
+        </a>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SEÇÃO: CONFIRME SUA PRESENÇA (RSVP)
+         O botão redireciona para o WhatsApp dos noivos com a mensagem
+         de confirmação já preenchida.
+         ================================================================ -->
+    <section class="rsvp" id="rsvp">
+
+      <!-- Arranjo floral decorativo no canto superior esquerdo -->
+      <img class="floral floral--rsvp-esq floral--anim" src="imagens/floral-canto.png"
+           alt="" aria-hidden="true" loading="lazy">
+
+      <!-- Arranjo floral decorativo no canto superior direito -->
+      <img class="floral floral--rsvp-dir floral--anim" src="imagens/floral-canto.png"
+           alt="" aria-hidden="true" loading="lazy">
+
+      <div class="rsvp__conteudo revelar">
+        <h2 class="titulo-secao">Confirme Sua Presença</h2>
+        <div class="ornamento" aria-hidden="true"><span>❀</span></div>
+
+        <p class="rsvp__texto">
+          Sua presença é muito importante para nós!<br>
+          Confirme sua presença clicando no botão abaixo e nos envie uma mensagem pelo WhatsApp.
+        </p>
+
+        <!-- Botão de WhatsApp: +55 15 98184-8674 com mensagem pré-preenchida -->
+        <a class="botao botao--oliva botao--whats"
+           href="https://wa.me/5515981848674?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20no%20casamento%20de%20Victor%20e%20Sabrina%20no%20dia%2004%2F04%2F2027.%20%F0%9F%92%9A"
+           target="_blank" rel="noopener">
+          <!-- Ícone do WhatsApp desenhado em SVG -->
+          <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.6 2 6.5L4 29l7.8-2c1.3.7 2.7 1 4.2 1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.3.7-1.5 1.4-2.1 1.4-.5.1-1.2.2-3.9-.8-3.3-1.3-5.4-4.7-5.6-4.9-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.7-.4.9-.4h.7c.2 0 .5-.1.8.6l1.1 2.7c.1.2.1.4 0 .6l-.5.7-.5.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.8-.1l2.6 1.2c.4.2.6.3.7.5 0 .1 0 .8-.3 1.5z"/>
+          </svg>
+          Confirmar presença pelo WhatsApp →
+        </a>
+      </div>
+
+      <!-- Arranjo floral decorativo no canto inferior esquerdo -->
+      <img class="floral floral--rsvp-baixo-esq floral--anim" src="imagens/floral-canto.png"
+           alt="" aria-hidden="true" loading="lazy">
+
+      <!-- Arranjo floral decorativo no canto inferior direito -->
+      <img class="floral floral--rsvp-baixo-dir floral--anim" src="imagens/floral-canto.png"
+           alt="" aria-hidden="true" loading="lazy">
+    </section>
+  </main>
+
+  <!-- ================================================================
+       RODAPÉ — nomes dos noivos e a data, com flores nos cantos
+       ================================================================ -->
+  <footer class="rodape">
+
+    <!-- Arranjo floral decorativo no canto inferior esquerdo -->
+    <img class="floral floral--rodape-esq floral--anim" src="imagens/floral-canto.png"
+         alt="" aria-hidden="true" loading="lazy">
+
+    <!-- Arranjo floral decorativo no canto inferior direito -->
+    <img class="floral floral--rodape-dir floral--anim" src="imagens/floral-canto.png"
+         alt="" aria-hidden="true" loading="lazy">
+
+    <div class="rodape__conteudo revelar">
+      <div class="ornamento" aria-hidden="true"><span>❀</span></div>
+      <p class="rodape__nomes">Victor <span class="rodape__e">e</span> Sabrina</p>
+      <p class="rodape__data">04 de abril de 2027</p>
+    </div>
+  </footer>
+
+  <!-- ================================================================
+       JAVASCRIPT — interações da página (contagem regressiva,
+       carrossel, menu que some ao rolar e animações ao aparecer).
+       ================================================================ -->
+  <script src="js/script.js"></script>
 </body>
 </html>

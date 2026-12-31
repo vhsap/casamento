@@ -1,108 +1,226 @@
-@charset "UTF-8";
-/* Typical Device Breakpoints
-------------------------------
-Pequenas telas: até 600px
-Celular: de 600px até 768px
-Tablet: 768px até 992px
-Desktop: 992px até 1200px
-Grandes telas: acima de 1200px
-*/
-/*Tablet*/
-@media screen and (min-width: 768px) and (max-width: 991px){
-    body{
-        background-image: linear-gradient(to top, #6F8D53, #7B6045);
-    }
-    section#login{
-        width: 80vw;
-        height: 280px;
-    }
-    section#login > div#imagem{
-        float: left;
-        width: 30%;
-        height: 100%;
-    }
-    section#login > div#formulario{
-        float: right;
-        width: 70%;
-    }
-    /*GATHERING.HTML*/
-    section#g-0{
-        width: 80vw;
-        height: 280px;
-    }
-}
-/*
-    desktop
-*/
-@media screen and (min-width: 992px) {
-    body{
-        background-image: linear-gradient(to top, #6F8D53, #7B6045);
-    }
-    section#login{
-        width: 950px;
-    }
-    section#login > div#imagem{
-        float: right;
-        width: 50%;
-        height: 100%;
-    }
-    section#login > div#formulario{
-        float: left;
-        width: 50%;
-        padding: 20px;
-    }    
-    div#formulario > h1{
-    font-size: 2em;
-    margin: 20px;
-}
-    div#formulario > p{
-    font-size: 1em;
-    margin: 20px;
-}
-/*GATHERING.HTML*/
-    section#g-0{
-        width: 33%;
-        height: 98%;
-    }
-    section#g-0 >div#g-imagem{
-        width: 100%;
-        height: 40%;       
-    }
-    
-section#g-l{ 
-    display: flex;   
-    position: relative;
-    top: 50%;
-    left: 16.8%;
-    overflow: hidden;
+/* ============================================================================
+   MEDIA-QUERY.CSS — ADAPTAÇÕES PARA TABLET E COMPUTADOR
+   Site de casamento: Victor & Sabrina — 04 de abril de 2027
+   ----------------------------------------------------------------------------
+   Este arquivo NÃO contém o estilo base (mobile first). Ele apenas AJUSTA
+   o que já está definido em style.css quando a tela fica maior:
+   - a partir de 768px: tablets (retrato e paisagem pequena)
+   - a partir de 1024px: computadores e tablets grandes em paisagem
+   Cada bloco tem comentários explicando o que muda e por quê.
+   ============================================================================ */
 
-    background-color: rgb(226, 213, 190);
-    width: 33%;
-    height: 98%;
-    border-radius: 20px;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.350);
-    
+/* ============================================================================
+   TABLET — telas com 768px ou mais de largura
+   Objetivo: aproveitar o espaço extra sem perder o charme mobile.
+   ============================================================================ */
+@media (min-width: 768px) {
 
-    transform: translate(-50%, -50%);
-    transition: width .3s, height .3s;
-    transition-timing-function: ease;
+  /* --- Menu superior -------------------------------------------------------
+     Em telas maiores, os links ganham mais respiro entre si. */
+  .menu-topo__nav {
+    gap: 0.4rem 2.6rem;
+  }
+  .menu-topo__nav a {
+    font-size: 0.85rem;
+  }
+
+  /* --- Hero / capa ---------------------------------------------------------
+     As flores dos cantos ficam maiores e os nomes, mais imponentes. */
+  .floral--canto-esq,
+  .floral--canto-dir {
+    width: 300px;
+    max-width: 300px;
+  }
+  .floral--baixo-esq,
+  .floral--baixo-dir {
+    width: 270px;
+    max-width: 270px;
+  }
+  .hero__nomes {
+    font-size: clamp(3.4rem, 9vw, 5rem);
+  }
+
+  /* --- Nossa História -------------------------------------------------------
+     Foto e texto lado a lado, como na imagem de referência:
+     foto inclinada à esquerda, título e texto à direita.
+     Usamos grid de duas colunas dentro da seção. */
+  .historia {
+    display: grid;
+    grid-template-columns: minmax(260px, 420px) 1fr;
+    grid-template-areas:
+      "foto titulo"
+      "foto texto"
+      "carrossel carrossel";
+    column-gap: 3rem;
+    align-items: center;
+    max-width: var(--largura-maxima);
+    margin: 0 auto;
+    text-align: left;
+  }
+  /* Cada elemento é posicionado na sua área do grid */
+  .historia__foto-principal {
+    grid-area: foto;
+    width: 100%;
+    margin: 0;
+  }
+  .historia .titulo-secao {
+    grid-area: titulo;
+    text-align: left;
+  }
+  .historia .ornamento {
+    grid-area: titulo;
+    align-self: end;
+    justify-content: flex-start;
+    margin-left: 0;
+    margin-bottom: 0.4rem;
+    transform: translateY(2.1rem); /* ornamento logo abaixo do título */
+  }
+  .historia__texto {
+    grid-area: texto;
+    margin: 0;
+    text-align: left;
+    max-width: none;
+  }
+  /* O carrossel ocupa a linha inteira, logo abaixo do texto */
+  .carrossel {
+    grid-area: carrossel;
+    width: min(100%, 720px);
+  }
+
+  /* --- Data e Local ---------------------------------------------------------
+     Aquarela à esquerda e informações à direita, lado a lado. */
+  .data-local {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    padding-left: max(1.25rem, calc((100vw - var(--largura-maxima)) / 2));
+    padding-right: max(1.25rem, calc((100vw - var(--largura-maxima)) / 2));
+  }
+  .data-local__info {
+    margin-top: 0;
+    text-align: left;
+  }
+  .data-local__info .titulo-secao,
+  .data-local__info .ornamento {
+    text-align: left;
+  }
+  .data-local__info .ornamento {
+    justify-content: flex-start;
+  }
+  .info-linha {
+    justify-content: flex-start;
+  }
+  /* Flor lateral um pouco maior em telas maiores */
+  .floral--lateral-dir {
+    width: 190px;
+  }
+
+  /* --- Contagem regressiva ---------------------------------------------------
+     Números maiores e flores mais presentes nos cantos. */
+  .contagem__grade {
+    max-width: 720px;
+  }
+  .floral--contagem-esq,
+  .floral--contagem-dir {
+    width: 180px;
+  }
+
+  /* --- RSVP e rodapé ---------------------------------------------------------
+     Flores dos cantos crescem acompanhando a tela. */
+  .floral--rsvp-esq,
+  .floral--rsvp-dir {
+    width: 210px;
+  }
+  .floral--rsvp-baixo-esq,
+  .floral--rsvp-baixo-dir {
+    width: 200px;
+  }
+  .floral--rodape-esq,
+  .floral--rodape-dir {
+    width: 230px;
+  }
 }
-section#g-r{ 
-    display: flex;   
-    position: relative;
-    top: 50%;
-    left: 16.8%;
-    overflow: hidden;
 
-    background-color: rgb(226, 213, 190);
-    width: 33%;
-    height: 98%;
-    border-radius: 20px;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.350);
-    
+/* ============================================================================
+   COMPUTADOR — telas com 1024px ou mais de largura
+   Objetivo: refinar proporções, ampliar o respiro e centralizar o conteúdo
+   em uma largura máxima confortável de leitura.
+   ============================================================================ */
+@media (min-width: 1024px) {
 
-    transform: translate(-50%, -50%);
-    transition: width .3s, height .3s;
-    transition-timing-function: ease;
-    }
+  /* --- Tipografia geral ------------------------------------------------------
+     Textos um pouco maiores em telas grandes (mais espaço para respirar). */
+  .titulo-secao {
+    font-size: 2rem;
+  }
+  .historia__texto {
+    font-size: 1.3rem;
+  }
+  .mensagem__texto,
+  .rsvp__texto {
+    font-size: 1.3rem;
+  }
+
+  /* --- Hero / capa -----------------------------------------------------------
+     Flores bem maiores, aproximando-se da moldura floral da referência. */
+  .floral--canto-esq,
+  .floral--canto-dir {
+    width: 380px;
+    max-width: 380px;
+  }
+  .floral--baixo-esq,
+  .floral--baixo-dir {
+    width: 340px;
+    max-width: 340px;
+  }
+  .hero__nomes {
+    font-size: 5.2rem;
+  }
+
+  /* --- Carrossel ---------------------------------------------------------------
+     Em telas largas, mostramos duas fotos por vez para valorizar o espaço:
+     cada slide passa a ocupar metade da janela (o JavaScript recalcula
+     a navegação com base na largura visível do slide). */
+  .carrossel {
+    width: min(100%, 860px);
+  }
+  .carrossel__slide {
+    flex-basis: 50%;
+  }
+
+  /* --- Data e Local ------------------------------------------------------------
+     Aquarela maior e mais espaço entre foto e informações. */
+  .data-local {
+    gap: 4rem;
+  }
+  .floral--lateral-dir {
+    width: 230px;
+  }
+
+  /* --- Contagem regressiva ----------------------------------------------------- */
+  .contagem__numero {
+    font-size: 3.4rem;
+  }
+  .floral--contagem-esq,
+  .floral--contagem-dir {
+    width: 220px;
+  }
+
+  /* --- RSVP e rodapé ----------------------------------------------------------- */
+  .floral--rsvp-esq,
+  .floral--rsvp-dir,
+  .floral--rsvp-baixo-esq,
+  .floral--rsvp-baixo-dir,
+  .floral--rodape-esq,
+  .floral--rodape-dir {
+    width: 270px;
+  }
+
+  /* --- Botões ------------------------------------------------------------------
+     Leve ampliação para manter a proporção com o restante da página. */
+  .botao {
+    font-size: 0.88rem;
+    padding: 1rem 2.3rem;
+  }
 }
