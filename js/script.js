@@ -68,7 +68,7 @@
    - Aceita deslize com o dedo (arrastar) no celular.
    - Troca automaticamente a cada 5 segundos, pausando ao passar o mouse
      ou ao tocar na foto.
-   ---------------------------------------------------------------------------- */
+   ----------------------------------------------------------------------------
 (function carrosselDeFotos() {
   const trilha = document.getElementById('carrosselTrilha');
   const btnAnterior = document.getElementById('btnAnterior');
@@ -81,7 +81,7 @@
   let timerAuto = null; // guarda o temporizador da troca automática
 
   /* Quantas fotos aparecem por vez conforme a largura da tela.
-     No celular é 1; no computador (media-query.css) são 2. */
+     No celular é 1; no computador (media-query.css) são 2. 
   function fotosPorVez() {
     return window.innerWidth >= 1024 ? 2 : 1;
   }

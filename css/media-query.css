@@ -82,10 +82,30 @@
     max-width: none;
   }
   /* O carrossel ocupa a linha inteira, logo abaixo do texto */
+  /*--------------------MODELO 01-----------------------------*/
   .carrossel {
     grid-area: carrossel;
     width: min(100%, 720px);
   }
+  /*--------------------MODELO 02-----------------------------*/
+  .slider {
+    grid-area: carrossel;
+    width: min(100%, 720px);
+  }
+  .sl-show {
+    grid-area: carrossel;
+    width: min(100%, 720px);
+  }
+  .s-img{
+    flex: 0 0 20em;
+  }
+  .slider::scroll-button(right), .slider::scroll-button(left)  {
+    font-size: 3rem;
+    height: 60px;
+    width: 60px;
+}
+/*--------------------MODELO 03-----------------------------*/
+  
 
   /* --- Data e Local ---------------------------------------------------------
      Aquarela à esquerda e informações à direita, lado a lado. */
@@ -178,16 +198,30 @@
     font-size: 5.2rem;
   }
 
-  /* --- Carrossel ---------------------------------------------------------------
-     Em telas largas, mostramos duas fotos por vez para valorizar o espaço:
-     cada slide passa a ocupar metade da janela (o JavaScript recalcula
-     a navegação com base na largura visível do slide). */
+  /* O carrossel ocupa a linha inteira, logo abaixo do texto */
+  /*--------------------MODELO 01-----------------------------*/
   .carrossel {
-    width: min(100%, 860px);
+    grid-area: carrossel;
+    width: min(100%);
   }
-  .carrossel__slide {
-    flex-basis: 50%;
+  /*--------------------MODELO 02-----------------------------*/
+  .slider {
+    grid-area: carrossel;
+    width: min(100%);
   }
+  .s-show {
+    grid-area: carrossel;
+    width: min(100%);
+  }
+  .s-img{
+    flex: 0 0 20em;
+  }
+  .slider::scroll-button(right), .slider::scroll-button(left)  {
+    font-size: 3rem;
+    height: 60px;
+    width: 60px;
+}
+/*--------------------MODELO 03-----------------------------*/
 
   /* --- Data e Local ------------------------------------------------------------
      Aquarela maior e mais espaço entre foto e informações. */

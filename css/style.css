@@ -57,6 +57,9 @@
 html {
   scroll-behavior: smooth;
 }
+ html::-webkit-scrollbar{
+  display: none;
+}
 
 /* Corpo da página: fundo creme, texto marrom e fonte padrão */
 body {
@@ -398,33 +401,33 @@ img {
 .historia__texto p + p {
   margin-top: 1.1rem; /* respiro entre os parágrafos */
 }
-
+/*
 /* ----------------------------------------------------------------------------
    CARROSSEL DE FOTOS (dentro da seção Nossa História)
    - A janela (.carrossel) esconde o excesso.
    - A trilha (.carrossel__trilha) desliza com transform translateX
      controlado pelo JavaScript.
    - Setas circulares nas laterais e bolinhas abaixo indicam a posição.
-   ---------------------------------------------------------------------------- */
+   ---------------------------------------------------------------------------- 
 .carrossel {
   position: relative;
   width: min(100%, 560px);
   margin: 2.4rem auto 0;
-  padding: 0 2.6rem; /* espaço lateral para as setas não cobrirem as fotos */
+  padding: 0 2.6rem; /* espaço lateral para as setas não cobrirem as fotos 
 }
-/* Janela do carrossel: apenas um slide visível por vez no celular */
+/* Janela do carrossel: apenas um slide visível por vez no celular 
 .carrossel__trilha {
   display: flex;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   border-radius: var(--raio-borda);
-  scrollbar-width: none; /* esconde a barra de rolagem */
+  scrollbar-width: none; /* esconde a barra de rolagem 
 }
 .carrossel__trilha::-webkit-scrollbar {
   display: none;
 }
-/* Cada foto ocupa 100% da largura da janela */
+/* Cada foto ocupa 100% da largura da janela 
 .carrossel__slide {
   flex: 0 0 100%;
   scroll-snap-align: center;
@@ -438,9 +441,9 @@ img {
   transition: transform 0.5s ease;
 }
 .carrossel__slide img:hover {
-  transform: scale(1.015); /* zoom discreto nas fotos */
+  transform: scale(1.015); /* zoom discreto nas fotos 
 }
-/* Botões de seta (anterior/próximo) — círculos verde-oliva nas laterais */
+/* Botões de seta (anterior/próximo) — círculos verde-oliva nas laterais 
 .carrossel__seta {
   position: absolute;
   top: 42%;
@@ -466,7 +469,7 @@ img {
 }
 .carrossel__seta--ant { left: 0; }
 .carrossel__seta--prox { right: 0; }
-/* Bolinhas indicadoras abaixo das fotos */
+/* Bolinhas indicadoras abaixo das fotos 
 .carrossel__pontos {
   display: flex;
   justify-content: center;
@@ -483,11 +486,129 @@ img {
   padding: 0;
   transition: background-color 0.3s ease, transform 0.3s ease;
 }
-/* Bolinha da foto atual (ativada pelo JavaScript) */
+/* Bolinha da foto atual (ativada pelo JavaScript) 
 .carrossel__pontos button.ativo {
   background-color: var(--oliva);
   transform: scale(1.3);
 }
+*/
+/* ----------------------------------------------------------------------------
+  NOVA SEÇÃO CARROSSEL
+  sem javascript somente CSS
+---------------------------------------------------------------------------- */
+/*--------------------MODELO 01-----------------------------*/
+.carrossel {
+  margin: 20px auto 5px auto;
+  width: 100%; 
+  border: 5px solid var(--marrom-escuro);
+  display: flex;
+  overflow-x: hidden;
+  padding: 20px;
+}
+.grupo{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  /*animation: name duration timing-function delay iteration-count direction fill-mode;*/
+  animation: giro 22s infinite linear;
+  padding-right: 1em;
+}
+.c-img{
+  flex: 0 0 5.5em;
+  /*height: 6em;*/
+  aspect-ratio: 4 / 3;
+  padding: 1em;
+  background: var(--oliva-claro);
+  font-size: 3rem;
+  border-radius: var(--raio-borda);
+  text-align: center;
+  align-content: center;
+  box-shadow: 0 4px 10px rgba(74, 50, 38, 0.18);
+  transition: transform 0.5s ease;
+}
+.c-img:hover {
+  transform: scale(1.1); /* zoom discreto nas fotos */
+}
+
+@keyframes giro{
+  from {translate: 0;}
+  to{translate: -100%;}
+}
+/*------------------MODELO 02------------------*/
+.slider{
+  width: 100%;
+  overflow-x: auto;
+  margin: 3em auto;
+  display: flex;
+  gap: 1em;
+  scroll-behavior: smooth;
+  anchor-name: --slider;
+  scroll-snap-type: x mandatory;
+}
+.slider::-webkit-scrollbar{
+  display: none;
+}
+.slider::scroll-button(right), .slider::scroll-button(left) {
+  content: '>';
+  border: none;
+  background-color: var(--oliva);
+  font-family: Consolas;
+  font-size: 1rem;
+  color: white;
+  height: 30px;
+  width: 30px;
+  border-radius: 50%;
+  padding-bottom: .1em;
+  cursor: pointer;
+  position: fixed;
+  position-anchor: --slider;
+  position-area: right center;
+  translate: -50%;
+}
+.slider::scroll-button(left) {
+content: '<';
+position-area: left center;
+translate: 50%;
+scroll-marker-group: after;
+}
+.slider::scroll-marker-group{
+  display: flex;
+  justify-content: center;
+  gap: 0.5em;  
+}
+.slider::scroll-button(right):disabled, .slider::scroll-button(left):disabled{
+  opacity: 0.5;
+  cursor: auto;
+}
+.s-img{
+  scroll-snap-stop: always;
+  scroll-snap-align: start;
+  aspect-ratio: 5 / 3;
+  height: 12em;
+  background-color: var(--rosa);
+  padding: 1em;
+  border-radius: var(--raio-borda);
+  text-align: center;
+  align-content: center;
+  box-shadow: 0 4px 10px rgba(74, 50, 38, 0.18);
+  transition: transform 0.5s ease;
+}
+.s-img::scroll-marker{
+  content: '';
+  height: 1em;
+  width: 1em;
+  background-color: var(--rosa-claro);
+  border-radius: 50%;
+}
+.s-img::scroll-marker:target-current{
+   background-color: var(--rosa);
+}
+.s-img:hover {
+  transform: scale(1.015); /* zoom discreto nas fotos */
+}
+
+/*--------------------MODELO 03-----------------------------*/
 
 /* ----------------------------------------------------------------------------
    SEÇÃO DATA E LOCAL
