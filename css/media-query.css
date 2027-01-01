@@ -28,11 +28,12 @@
      As flores dos cantos ficam maiores e os nomes, mais imponentes. */
   .floral--canto-esq,
   .floral--canto-dir {
-    width: 300px;
+    width: 350px;
     max-width: 300px;
   }
   .floral--baixo-esq,
   .floral--baixo-dir {
+    bottom: -22rem;
     width: 270px;
     max-width: 270px;
   }
@@ -133,7 +134,7 @@
   }
   /* Flor lateral um pouco maior em telas maiores */
   .floral--lateral-dir {
-    width: 190px;
+    width: 320px;
   }
 
   /* --- Contagem regressiva ---------------------------------------------------
@@ -141,9 +142,15 @@
   .contagem__grade {
     max-width: 720px;
   }
-  .floral--contagem-esq,
+  .floral--contagem-esq{
+    width: 550px;
+    bottom: -15em;
+    left: -90px;
+  }
   .floral--contagem-dir {
-    width: 180px;
+    width: 550px;
+    bottom: -15em;
+    right: -90px;
   }
 
   /* --- RSVP e rodapé ---------------------------------------------------------
@@ -154,10 +161,12 @@
   }
   .floral--rsvp-baixo-esq,
   .floral--rsvp-baixo-dir {
+    bottom: -17rem;
     width: 200px;
   }
   .floral--rodape-esq,
   .floral--rodape-dir {
+    bottom: -20rem;
     width: 230px;
   }
 }
@@ -191,9 +200,11 @@
   }
   .floral--baixo-esq,
   .floral--baixo-dir {
+    bottom: -28em;
     width: 340px;
     max-width: 340px;
   }
+  
   .hero__nomes {
     font-size: 5.2rem;
   }
@@ -229,26 +240,35 @@
     gap: 4rem;
   }
   .floral--lateral-dir {
-    width: 230px;
+    width: 500px; 
   }
 
   /* --- Contagem regressiva ----------------------------------------------------- */
   .contagem__numero {
     font-size: 3.4rem;
   }
-  .floral--contagem-esq,
+  .floral--contagem-esq{
+    width: 550px;
+    bottom: -15em;
+    left: -90px;
+  }
   .floral--contagem-dir {
-    width: 220px;
+    width: 550px;
+    bottom: -15em;
+    right: -90px;
   }
 
   /* --- RSVP e rodapé ----------------------------------------------------------- */
   .floral--rsvp-esq,
-  .floral--rsvp-dir,
+  .floral--rsvp-dir{
+    width: 290px;
+  }
   .floral--rsvp-baixo-esq,
   .floral--rsvp-baixo-dir,
   .floral--rodape-esq,
   .floral--rodape-dir {
-    width: 270px;
+    width: 250px;
+    bottom: -20rem;
   }
 
   /* --- Botões ------------------------------------------------------------------

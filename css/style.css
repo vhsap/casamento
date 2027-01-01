@@ -223,11 +223,11 @@ img {
 .floral--baixo-dir   { bottom: -200px; right: -22px; width: 42vw; max-width: 210px; transform: scaleX(-1) rotate(180deg); }
 
 /* Posição da flor lateral da seção Data e Local */
-.floral--lateral-dir { top: -35px; left: -46px; width: 500px; opacity: 0.8; transform: scaleX(-1); }/*precisa de alteração futura*/
+.floral--lateral-dir { position: absolute; z-index: 1; top: -35px; left: -46px; width: 500px; opacity: 0.8; transform: scaleX(-1); }/*precisa de alteração futura*/
 
 /* Posições das flores da Contagem Regressiva */
-.floral--contagem-esq { bottom: -14px; left: -36px; width: 300px; transform: rotate(90deg); }
-.floral--contagem-dir { bottom: -14px; right: -36px; width: 300px; transform: scaleX(-1) rotate(90deg); }
+.floral--contagem-esq { position: absolute; z-index: -1; bottom: -14px; left: -36px; width: 300px; transform: rotate(90deg); }
+.floral--contagem-dir { position: absolute; z-index: -1; bottom: -14px; right: -36px; width: 300px; transform: scaleX(-1) rotate(90deg); }
 
 /* Posições das flores da seção RSVP */
 .floral--rsvp-esq      { top: -12px; left: -30px; width: 150px; transform: scaleX(-1); }
@@ -617,6 +617,7 @@ scroll-marker-group: after;
    ---------------------------------------------------------------------------- */
 .data-local {
   position: relative;
+  z-index: 2;
   padding: 3.5rem 1.25rem 4.5rem;
   overflow: hidden;
   background-color: var(--creme-escuro);
