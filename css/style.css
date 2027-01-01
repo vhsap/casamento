@@ -297,15 +297,22 @@ img {
   text-align: center;
   padding: 5.5rem 1.25rem 4.5rem;
   overflow: hidden; /* corta o excesso das flores posicionadas fora */
-  background:
-    radial-gradient(ellipse at center, rgba(232, 196, 196, 0.25), transparent 60%),
-    var(--creme);
+  background-image: url(../imagens/hero-back.jpg);
+  background-size: cover;
+  background-position: -200px;
+    
+  
 }
 /* Conteúdo central da capa (acima das flores) */
 .hero__conteudo {
+  top:130px;
+  background: linear-gradient(to bottom, rgba(251, 246, 236, 0.5), rgba(251, 246, 236, 0.5));
+  box-shadow: 0 10px 22px rgba(95, 104, 60, 0.35);
   position: relative;
   z-index: 2;
   max-width: 560px;
+  border-radius: var(--raio-borda);
+  padding: 20px 10px 0px 10px;
 }
 /* Frase pequena acima dos nomes */
 .hero__sobre {
@@ -499,11 +506,16 @@ img {
 /*--------------------MODELO 01-----------------------------*/
 .carrossel {
   margin: 20px auto 5px auto;
-  width: 100%; 
-  border: 5px solid var(--marrom-escuro);
+  width: 100%;
   display: flex;
   overflow-x: hidden;
   padding: 20px;
+  /*border: 5px solid black;*/
+  scrollbar-width: none;       /* Firefox e navegadores modernos */
+  -ms-overflow-style: none;    /* Legado (IE/Edge antigos) */
+}
+.carrossel::-webkit-scrollbar {
+  display: none;               /* Chrome, Edge, Safari */
 }
 .grupo{
   display: flex;
@@ -511,14 +523,14 @@ img {
   justify-content: center;
   gap: 1em;
   /*animation: name duration timing-function delay iteration-count direction fill-mode;*/
-  animation: giro 22s infinite linear;
+  animation: giro 30s infinite linear;
   padding-right: 1em;
 }
 .c-img{
-  flex: 0 0 5.5em;
-  /*height: 6em;*/
-  aspect-ratio: 4 / 3;
-  padding: 1em;
+  /*flex: 0 0 5.5em;*/
+  height: 10em;
+  aspect-ratio: 3 / 4;
+  /*padding: .5em;*/
   background: var(--oliva-claro);
   font-size: 3rem;
   border-radius: var(--raio-borda);
@@ -527,6 +539,7 @@ img {
   box-shadow: 0 4px 10px rgba(74, 50, 38, 0.18);
   transition: transform 0.5s ease;
 }
+
 .c-img:hover {
   transform: scale(1.1); /* zoom discreto nas fotos */
 }
@@ -535,81 +548,6 @@ img {
   from {translate: 0;}
   to{translate: -100%;}
 }
-/*------------------MODELO 02------------------*/
-.slider{
-  width: 100%;
-  overflow-x: auto;
-  margin: 3em auto;
-  display: flex;
-  gap: 1em;
-  scroll-behavior: smooth;
-  anchor-name: --slider;
-  scroll-snap-type: x mandatory;
-}
-.slider::-webkit-scrollbar{
-  display: none;
-}
-.slider::scroll-button(right), .slider::scroll-button(left) {
-  content: '>';
-  border: none;
-  background-color: var(--oliva);
-  font-family: Consolas;
-  font-size: 1rem;
-  color: white;
-  height: 30px;
-  width: 30px;
-  border-radius: 50%;
-  padding-bottom: .1em;
-  cursor: pointer;
-  position: fixed;
-  position-anchor: --slider;
-  position-area: right center;
-  translate: -50%;
-}
-.slider::scroll-button(left) {
-content: '<';
-position-area: left center;
-translate: 50%;
-scroll-marker-group: after;
-}
-.slider::scroll-marker-group{
-  display: flex;
-  justify-content: center;
-  gap: 0.5em;  
-}
-.slider::scroll-button(right):disabled, .slider::scroll-button(left):disabled{
-  opacity: 0.5;
-  cursor: auto;
-}
-.s-img{
-  scroll-snap-stop: always;
-  scroll-snap-align: start;
-  aspect-ratio: 5 / 3;
-  height: 12em;
-  background-color: var(--rosa);
-  padding: 1em;
-  border-radius: var(--raio-borda);
-  text-align: center;
-  align-content: center;
-  box-shadow: 0 4px 10px rgba(74, 50, 38, 0.18);
-  transition: transform 0.5s ease;
-}
-.s-img::scroll-marker{
-  content: '';
-  height: 1em;
-  width: 1em;
-  background-color: var(--rosa-claro);
-  border-radius: 50%;
-}
-.s-img::scroll-marker:target-current{
-   background-color: var(--rosa);
-}
-.s-img:hover {
-  transform: scale(1.015); /* zoom discreto nas fotos */
-}
-
-/*--------------------MODELO 03-----------------------------*/
-
 /* ----------------------------------------------------------------------------
    SEÇÃO DATA E LOCAL
    Aquarela do salão à esquerda e bloco de informações à direita
